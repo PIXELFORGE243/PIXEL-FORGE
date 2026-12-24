@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Editor — Dream Room Designer</title>
+<meta name="description" content="Arrange furniture, colours, materials and lighting in 3D.">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/editor.css">
+</head>
+<body class="editor">
+<header class="bar"><a class="logo" href="/#home" aria-label="Dream Room Designer home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z M10 21V13l6-4 6 4v8 M10 21l6-4 6 4 M16 9v8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>DREAM ROOM<small>DESIGNER</small></span></a>
+  <div class="views" role="group" aria-label="View"><button data-view="orbit" aria-pressed="true">3D</button><button data-view="top">Plan</button><button data-view="walk">Inside</button></div>
+  <div class="tools"><button id="save">Save</button><button id="shot">Export image</button><button id="reset">Reset</button></div>
+</header>
+<main class="work">
+  <div class="stage"><canvas id="scene" tabindex="0" aria-label="3D room. Drag furniture to move it, drag empty space to rotate. Arrow keys move the selected piece."></canvas>
+    <div id="selection" hidden><strong id="selname"></strong><input type="color" id="tint" aria-label="Colour of selected piece"><button id="rotate">Rotate</button><button id="copy">Duplicate</button><button id="remove">Remove</button></div>
+    <p class="tip">Drag furniture to move · Drag space to rotate · Scroll or pinch to zoom</p><p id="toast" role="status"></p>
+  </div>
+  <aside aria-label="Design controls">
+    <section><h2>Space</h2><div class="chips"><button data-room="living">Living room</button><button data-room="bedroom">Bedroom</button><button data-room="study">Study</button></div></section>
+    <section><h2>Style</h2><select id="style" aria-label="Interior style"><option value="">Choose a style</option><option value="modern-luxury">Modern Luxury</option><option value="minimalist">Minimalist</option><option value="contemporary">Contemporary</option><option value="modern">Modern</option><option value="japandi">Japandi</option><option value="industrial">Industrial</option><option value="scandinavian">Scandinavian</option><option value="bohemian">Bohemian</option><option value="art-deco">Art Deco</option><option value="mediterranean">Mediterranean</option><option value="modern-classic">Modern Classic</option></select></section>
+    <section><h2>Add furniture</h2><div class="chips" id="catalog"></div><select id="pieces" aria-label="Select a piece in the room"></select></section>
+    <section><h2>Wall colour</h2><div class="swatches"><button style="--c:#eee9df" data-wall="#eee9df" aria-label="Ivory" title="Ivory"></button><button style="--c:#d9cfbd" data-wall="#d9cfbd" aria-label="Sand" title="Sand"></button><button style="--c:#8b8178" data-wall="#8b8178" aria-label="Taupe" title="Taupe"></button><button style="--c:#a9634a" data-wall="#a9634a" aria-label="Terracotta" title="Terracotta"></button><button style="--c:#173d36" data-wall="#173d36" aria-label="Emerald" title="Emerald"></button><button style="--c:#26303f" data-wall="#26303f" aria-label="Midnight" title="Midnight"></button><button style="--c:#3b3835" data-wall="#3b3835" aria-label="Charcoal" title="Charcoal"></button><input type="color" id="wallpick" aria-label="Custom wall colour"></div></section>
+    <section><h2>Floor material</h2><div class="chips"><button data-floor="wood" data-tone="#8a6444">Oak</button><button data-floor="marble" data-tone="#d8d3ca">Marble</button><button data-floor="concrete" data-tone="#8d8a85">Concrete</button><button data-floor="carpet" data-tone="#a89c8a">Carpet</button></div></section>
+    <section><h2>Lighting</h2><label>Brightness<input type="range" id="bright" min="0.5" max="1.4" step="0.05"></label><label>Warmth<input type="range" id="warmth" min="0" max="1" step="0.05"></label><label class="check"><input type="checkbox" id="lamps"> Lamps on</label></section>
+  </aside>
+</main>
+<script src="/engine.js" defer></script>
+<script src="/editor.js" defer></script>
+</body>
+</html>
